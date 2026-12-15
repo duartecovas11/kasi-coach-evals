@@ -1,0 +1,26 @@
+{
+  "name": "kasi-coach-evals",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Evals for an AI business coach for young entrepreneurs in South Africa",
+  "type": "module",
+  "scripts": {
+    "eval": "tsx src/run.ts",
+    "test": "vitest run",
+    "typecheck": "tsc"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@ai-sdk/anthropic": "^4.0.120",
+    "ai": "^7.1.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
