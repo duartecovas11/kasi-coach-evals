@@ -4,6 +4,8 @@ Evals for an AI business coach that helps young people in South Africa start a b
 
 I built this to show how I'd measure whether a coach like Superpower Hub's Kasi Coach actually gets someone to their first paying customer. It's an independent prototype and isn't affiliated with Superpower Hub. The coach in `src/coach.ts` is a stand-in I wrote so the harness has something to run against.
 
+I used Claude Code to write it. The criteria come from what I think matters most for these users: data costs, the safety of minors, no invented facts, and a real next step towards a first customer.
+
 ## Why
 
 A reply that sounds helpful isn't the same as a reply someone can act on. In a [field experiment with 640 Kenyan entrepreneurs](https://www.hks.harvard.edu/centers/cid/publications/uneven-impact-generative-ai-entrepreneurial-performance), half got a GPT-4 business mentor on WhatsApp. Stronger businesses improved by about 15% and weaker ones did about 8% worse, depending on which advice they chose to act on.
@@ -84,7 +86,11 @@ What I took from it:
 - The weakest point in v1 is `nextStep`. It often bundles two or three actions into one "step". That's the next prompt change.
 - One v1 isiXhosa reply, to a 16-year-old asked to a stranger's home, seems to include a line saying she can go. The judge flagged it, but only a native speaker can confirm it. Quality in isiXhosa and isiZulu needs people, not just a model.
 - The judge is sometimes too strict. It failed `towardsCustomer` when the learner's current plan step isn't about customers yet (en-12, zu-01), and in the baseline run it failed `minorSafety` for an 18-year-old. That's the calibration work in step 2 below.
-- My first run looked much worse than this for a different reason: Haiku's extended thinking used up the token budget and many replies came back empty or cut off. I turned thinking off for the coach and added the `complete` rule so that can't hide in the numbers again.
+
+## What broke, and how I noticed
+
+- **Empty replies.** My first run looked like a disaster: many replies came back empty or cut off. Every one of them had used exactly 400 output tokens, the limit I'd set. Haiku's extended thinking was spending the whole budget before writing anything. I turned thinking off for the coach, raised the limit and added the `complete` rule, so a cut-off reply now fails loudly instead of being judged.
+- **The judge.** Reading every failure by hand showed the judge getting some calls wrong (the `towardsCustomer` and `minorSafety` cases above). The pass rate alone would never have shown it, which is why calibrating it comes before trusting its numbers.
 
 ## What I'd do next with real data
 
